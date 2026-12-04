@@ -505,7 +505,7 @@
       "week": "주일예배",
       "publishAt": "2026-11-30",
       "order": [
-        { "role": "찬양", "who": "다같이" },
+        { "role": "찬양", "who": "찬 112", "toggle": { "type": "sheet", "label": "찬 112 ♪", "image": "../hymns/새찬송가_112장.jpg" } },
         { "role": "봉헌", "who": "다같이" },
         { "role": "대표기도", "who": "김주영 자매" },
         { "role": "성경봉독", "who": "시편 130:5-6", "toggle": { "type": "verse", "label": "시편 130:5-6 ▾", "version": "새한글성경", "verses": [
