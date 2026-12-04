@@ -134,6 +134,13 @@
     <div id="latest-preview">
       <div class="state-msg">불러오는 중…</div>
     </div>
+    <a class="archive-item is-gallery" id="advent-box" href="advent-2026/" style="margin-top:12px; display:none;">
+      <div class="archive-left">
+        <span class="archive-date">대림절 묵상집</span>
+        <span class="archive-week">11/29 ~ 12/25</span>
+      </div>
+      <span class="archive-badge badge-gallery">묵상집</span>
+    </a>
   </div>
 
   <div class="footer">
@@ -185,6 +192,12 @@
   function visiblePosts(list){
     if (isPreviewMode()) return list.slice();
     return list.filter(isPublished);
+  }
+
+  // 대림절 묵상집 링크 박스는 대림절 묵상 기간(12월 25일)까지만 보인다.
+  // 주소에 ?preview=1 을 붙이면 기간과 상관없이 볼 수 있다.
+  if (isPreviewMode() || todayStr() <= '2026-12-25') {
+    document.getElementById('advent-box').style.display = 'flex';
   }
 
   fetch('data/posts.json?t=' + Date.now(), { cache: 'no-store' })
