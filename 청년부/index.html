@@ -38,16 +38,6 @@
   .btn:hover{ transform: translateY(-1px); }
   .btn-primary{ background: var(--dawn); color: #fff; }
   .btn-ghost{ background: rgba(247,244,238,.1); color: #F4EEE2; border: 1px solid rgba(247,244,238,.3); }
-  /* 이번 주 주보 카드 바로 아래 대림절 묵상집 링크 */
-  .advent-link{
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin-top: 12px; padding: 16px 20px;
-    background: var(--paper-card); border: 1px solid var(--line); border-radius: 14px;
-    text-decoration: none; transition: transform .15s ease;
-  }
-  .advent-link:hover{ transform: translateY(-1px); }
-  .advent-title{ font-weight: 700; font-size: 15.5px; color: var(--navy); }
-  .advent-go{ font-size: 12.5px; font-weight: 600; color: var(--dawn); white-space: nowrap; }
 .vision-panel{
   margin: 40px 32px 0;
   background: var(--paper-card);
@@ -143,9 +133,12 @@
     <div id="latest-preview">
       <div class="state-msg">불러오는 중…</div>
     </div>
-    <a class="advent-link" href="advent-2026/">
-      <span class="advent-title">2026 대림절 묵상집</span>
-      <span class="advent-go">바로가기 →</span>
+    <a class="archive-item is-gallery" id="advent-box" href="advent-2026/" style="margin-top:12px; display:none;">
+      <div class="archive-left">
+        <span class="archive-date">대림절 묵상집</span>
+        <span class="archive-week">11/29 ~ 12/25</span>
+      </div>
+      <span class="archive-badge badge-gallery">묵상집</span>
     </a>
   </div>
 
@@ -198,6 +191,12 @@
   function visiblePosts(list){
     if (isPreviewMode()) return list.slice();
     return list.filter(isPublished);
+  }
+
+  // 대림절 묵상집 링크 박스는 대림절 묵상 기간(12월 25일)까지만 보인다.
+  // 주소에 ?preview=1 을 붙이면 기간과 상관없이 볼 수 있다.
+  if (isPreviewMode() || todayStr() <= '2026-12-25') {
+    document.getElementById('advent-box').style.display = 'flex';
   }
 
   fetch('data/posts.json?t=' + Date.now(), { cache: 'no-store' })
