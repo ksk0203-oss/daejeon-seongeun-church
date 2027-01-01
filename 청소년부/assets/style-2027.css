@@ -1,9 +1,10 @@
 /* 청소년부 주보 2027 — 「처음, 다시」 */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap');
-@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Regular.woff2') format('woff2');}
-@font-face{font-family:'Pretendard';font-weight:500;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Medium.woff2') format('woff2');}
-@font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-SemiBold.woff2') format('woff2');}
-@font-face{font-family:'Pretendard';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Bold.woff2') format('woff2');}
+/* PPT와 같은 글씨체 — 큰 제목 KIMM(한국기계연구원체), 나머지 에이투지체(A2Z, 한 단계 가늘게). 주보에 쓰는 글자만 남긴 웹 글꼴 */
+@font-face{font-family:'KIMM';font-weight:700 900;font-display:swap;src:url('fonts/kimm-bold.woff') format('woff');}
+@font-face{font-family:'A2Z';font-weight:100 349;font-display:swap;src:url('fonts/a2z-light.woff') format('woff');}
+@font-face{font-family:'A2Z';font-weight:350 549;font-display:swap;src:url('fonts/a2z-regular.woff') format('woff');}
+@font-face{font-family:'A2Z';font-weight:550 749;font-display:swap;src:url('fonts/a2z-medium.woff') format('woff');}
+@font-face{font-family:'A2Z';font-weight:750 900;font-display:swap;src:url('fonts/a2z-semibold.woff') format('woff');}
 
 :root{
   --bg:#F5F2EA; --card:#FFFFFF; --card-2:#FBF9F4;
@@ -35,11 +36,11 @@
 
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+body{background:var(--bg);color:var(--ink);font-family:'A2Z',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
   word-break:keep-all;line-height:1.75;-webkit-font-smoothing:antialiased;font-size:16px}
 a{color:inherit}
 .wrap{max-width:620px;margin:0 auto;padding:0 16px 72px}
-.serif{font-family:'Noto Serif KR',serif}
+.serif{font-family:'KIMM','A2Z',sans-serif}
 
 /* top bar */
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 4px 14px;font-size:13px;color:var(--muted)}
@@ -55,10 +56,10 @@ a{color:inherit}
   box-shadow:var(--shadow)}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);background-size:14px 14px;mask-image:linear-gradient(180deg,#000,transparent 70%)}
-.hero .year{position:absolute;right:-6px;top:-18px;font-family:'Noto Serif KR',serif;font-weight:900;font-size:128px;line-height:1;
+.hero .year{position:absolute;right:-6px;top:-18px;font-family:'KIMM','A2Z',sans-serif;font-weight:900;font-size:128px;line-height:1;
   color:transparent;-webkit-text-stroke:1px rgba(243,239,228,.18);letter-spacing:-.04em;pointer-events:none}
 .hero .kicker{position:relative;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--hero-muted)}
-.hero h1{position:relative;margin:10px 0 4px;font-family:'Noto Serif KR',serif;font-weight:900;font-size:38px;line-height:1.2;letter-spacing:-.02em}
+.hero h1{position:relative;margin:10px 0 4px;font-family:'KIMM','A2Z',sans-serif;font-weight:900;font-size:38px;line-height:1.2;letter-spacing:-.02em}
 .hero .lead{position:relative;margin:0;font-size:14.5px;color:var(--hero-muted)}
 .series{position:relative;display:flex;align-items:center;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(243,239,228,.14);font-size:13px;color:var(--hero-muted)}
 .series b{color:var(--hero-ink);font-weight:700}
@@ -67,7 +68,7 @@ a{color:inherit}
 .week-card{position:relative;margin-top:-2px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;box-shadow:var(--shadow);margin-top:16px}
 .week-card .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
 .week-card .meta .date{font-weight:700;color:var(--ink-2)}
-.week-card .title{margin:12px 0 2px;font-family:'Noto Serif KR',serif;font-weight:900;font-size:30px;line-height:1.25;letter-spacing:-.02em}
+.week-card .title{margin:12px 0 2px;font-family:'KIMM','A2Z',sans-serif;font-weight:900;font-size:30px;line-height:1.25;letter-spacing:-.02em}
 .week-card .ref{font-size:14px;color:var(--accent);font-weight:600}
 .btn-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .btn{flex:1 1 0;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;
@@ -96,7 +97,7 @@ a{color:inherit}
 .row{display:flex;align-items:center;gap:14px;padding:15px 18px;text-decoration:none}
 .row + .row{border-top:1px solid var(--line)}
 .row .d{flex:none;width:46px;text-align:center;line-height:1.1}
-.row .d b{display:block;font-family:'Noto Serif KR',serif;font-size:21px;font-weight:900;color:var(--ink)}
+.row .d b{display:block;font-family:'KIMM','A2Z',sans-serif;font-size:21px;font-weight:900;color:var(--ink)}
 .row .d small{font-size:11px;color:var(--muted);font-weight:600}
 .row .t{flex:1;min-width:0}
 .row .t strong{display:block;font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -112,7 +113,7 @@ a{color:inherit}
 
 /* back issues */
 .issue{display:flex;align-items:center;gap:16px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
-.issue-year{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-family:'Noto Serif KR',serif;font-weight:900;font-size:19px;
+.issue-year{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-family:'KIMM','A2Z',sans-serif;font-weight:900;font-size:19px;
   color:var(--hero-ink);background:linear-gradient(160deg,#123C48,#0A262E)}
 .issue-t{flex:1;min-width:0}
 .issue-t strong{display:block;font-size:15.5px;font-weight:700}
@@ -127,7 +128,7 @@ a{color:inherit}
 .vision .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:var(--accent-soft);color:var(--accent-ink)}
 
 .foot{margin-top:36px;text-align:center;color:var(--muted);font-size:13px}
-.foot q{display:block;font-family:'Noto Serif KR',serif;font-size:15px;color:var(--ink-2);quotes:"“" "”";margin-bottom:6px}
+.foot q{display:block;font-family:'KIMM','A2Z',sans-serif;font-size:15px;color:var(--ink-2);quotes:"“" "”";margin-bottom:6px}
 .foot .ref{font-size:12px;color:var(--accent);font-weight:600}
 .foot .church{margin-top:18px;letter-spacing:.04em}
 
@@ -135,7 +136,7 @@ a{color:inherit}
 .sermon-hero{position:relative;overflow:hidden;border-radius:26px;padding:28px 24px 24px;color:var(--hero-ink);
   background:radial-gradient(120% 90% at 100% 0%, #4B5E32 0%, transparent 55%),linear-gradient(160deg,var(--hero-1),var(--hero-2));box-shadow:var(--shadow)}
 .sermon-hero .kicker{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--hero-muted)}
-.sermon-hero h1{margin:10px 0 6px;font-family:'Noto Serif KR',serif;font-weight:900;font-size:34px;line-height:1.22;letter-spacing:-.02em}
+.sermon-hero h1{margin:10px 0 6px;font-family:'KIMM','A2Z',sans-serif;font-weight:900;font-size:34px;line-height:1.22;letter-spacing:-.02em}
 .sermon-hero .sub{font-size:14px;color:var(--hero-muted)}
 .sermon-hero .sub b{color:var(--hero-ink);font-weight:600}
 
@@ -154,7 +155,7 @@ button.step[aria-expanded="true"] .caret{transform:rotate(180deg)}
 .step.is-sermon::before{left:13px}
 .step.is-sermon::after{left:8px;background:var(--accent);border-color:var(--accent)}
 .step.is-sermon .role{color:var(--accent-ink)}
-.step.is-sermon .title{display:block;font-family:'Noto Serif KR',serif;font-weight:900;font-size:18px;color:var(--ink);margin-top:2px}
+.step.is-sermon .title{display:block;font-family:'KIMM','A2Z',sans-serif;font-weight:900;font-size:18px;color:var(--ink);margin-top:2px}
 .panel{margin:0 18px 10px 48px;padding:14px 16px;border-radius:14px;background:var(--card-2);border:1px solid var(--line)}
 .panel[hidden]{display:none}
 .panel .ver{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;letter-spacing:.04em}
@@ -225,7 +226,7 @@ button.step[aria-expanded="true"] .caret{transform:rotate(180deg)}
 .day{flex:none;width:78%;max-width:340px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .day.is-today{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),var(--shadow)}
 .day-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.day-h b{font-family:'Noto Serif KR',serif;font-weight:900;font-size:18px;color:var(--accent)}
+.day-h b{font-family:'KIMM','A2Z',sans-serif;font-weight:900;font-size:18px;color:var(--accent)}
 .day p{margin:0 0 6px;font-size:15px;line-height:1.8;color:var(--ink-2)}
 .day sup{font-size:10.5px;font-weight:800;color:var(--accent);margin-right:3px}
 .day-ref{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
@@ -312,7 +313,7 @@ body{font-size:16.5px;letter-spacing:-.01em;line-height:1.78}
 .lg-list{padding:4px 0}
 .lg-item{display:flex;align-items:center;gap:14px;padding:14px 18px}
 .lg-item + .lg-item,.panel + .lg-item{border-top:1px solid var(--line)}
-.lg-n{flex:none;width:30px;font-family:'Noto Serif KR',serif;font-weight:900;font-size:17px;color:var(--accent);opacity:.8}
+.lg-n{flex:none;width:30px;font-family:'KIMM','A2Z',sans-serif;font-weight:900;font-size:17px;color:var(--accent);opacity:.8}
 .lg-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
 .lg-t b{font-size:17px;font-weight:800;color:var(--ink)}
 .lg-t em{font-style:normal;font-size:14.5px;color:var(--muted);margin-top:2px}
@@ -325,6 +326,6 @@ body{font-size:16.5px;letter-spacing:-.01em;line-height:1.78}
   background:linear-gradient(160deg,var(--hero-1),var(--hero-2));box-shadow:0 8px 24px rgba(21,32,42,.18)}
 .lg-sermon.has-img{background:linear-gradient(95deg,rgba(12,20,13,.9) 0%,rgba(16,26,17,.72) 60%,rgba(16,26,17,.45) 100%),var(--img) 60% 50%/cover no-repeat}
 .lg-sermon .k{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#CFD8BC}
-.lg-sermon .t{margin-top:6px;font-family:'Noto Serif KR',serif;font-weight:900;font-size:28px;line-height:1.25;letter-spacing:-.02em}
+.lg-sermon .t{margin-top:6px;font-family:'KIMM','A2Z',sans-serif;font-weight:900;font-size:28px;line-height:1.25;letter-spacing:-.02em}
 .lg-sermon .r{margin-top:6px;font-size:14px;font-weight:600;color:#E3E8D8}
 :root[data-fs="lg"] .lg-t b{font-size:19px}:root[data-fs="lg"] .lg-t em{font-size:16px}
