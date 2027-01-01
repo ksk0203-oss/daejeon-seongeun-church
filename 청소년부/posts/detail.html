@@ -233,7 +233,7 @@ function render(post, posts) {
   if (today) today.parentNode.scrollLeft = today.offsetLeft - 16;
 
   document.getElementById('share').onclick = function () {
-    var url = SITE + 's/' + post.id + '.html', title = post.date + ' 청소년부 주보 · ' + s.title;
+    var url = 'https://ksk0203-oss.github.io/daejeon-seongeun-church/' + post.id.slice(0, 4) + '-youth-bulletin/' + post.id.slice(4) + '/', title = post.date + ' 청소년부 주보 · ' + s.title;
     if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('링크를 복사했어요. 카톡에 붙여 넣으세요'); });
   };
