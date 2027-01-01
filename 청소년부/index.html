@@ -23,7 +23,7 @@
 <div class="wrap">
   <header class="topbar">
     <span class="brand">대전성은교회 청소년부</span>
-    <span class="tools"><button type="button" class="icon-btn" id="fs" aria-label="글자 크게 보기">가<small>+</small></button></span>
+    <span class="tools"><button type="button" class="icon-btn" id="fs" aria-label="글자 크게 보기">가<small>+</small></button><button type="button" class="icon-btn" id="share" aria-label="주보 공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></span>
   </header>
 
   <section class="hero" aria-label="청소년부 주보 2027">
@@ -82,10 +82,19 @@
   </footer>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/app-2027.js?v=3"></script>
 <script>
 YB.initFontSize(document.getElementById('fs'));
 YB.initInstall(document.getElementById('install'));
+document.getElementById('share').onclick = function () {
+  var url = 'https://ksk0203-oss.github.io/daejeon-seongeun-church/2027-youth-bulletin/', title = '대전성은교회 청소년부 주보 · 2027';
+  if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () {
+    var t = document.getElementById('toast'); t.textContent = '링크를 복사했어요. 카톡에 붙여 넣으세요'; t.classList.add('on');
+    setTimeout(function () { t.classList.remove('on'); }, 1800);
+  });
+};
 YB.load('data/posts.json').then(function (posts) {
   var card = document.getElementById('week-card');
   var latest = posts[0];
