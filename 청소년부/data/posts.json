@@ -88,11 +88,6 @@
         }
       ],
       "image": "../media/20270103-hero.jpg",
-      "video": {
-        "src": "../media/20270103-intro.mp4",
-        "poster": "../media/20270103-intro.jpg",
-        "title": "인트로 · 단추가 한 칸씩 밀린 아침"
-      },
       "songs": [
         {
           "title": "나는 예배자입니다",
