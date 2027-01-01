@@ -2,97 +2,54 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>주보 목록 · 청소년부 주보</title>
+<meta name="theme-color" content="#1C2A1F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="대전성은교회 청소년부">
 <meta property="og:title" content="주보 목록 · 청소년부 주보">
 <meta property="og:description" content="대전성은교회 청소년부 · 주일마다 함께 쌓아가는 예배의 기록">
 <meta property="og:url" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/archive.html">
-<meta property="og:image" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/assets/og-cover.jpg">
+<meta property="og:image" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/assets/og-cover-2027.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/assets/og-cover.jpg">
-<link rel="stylesheet" href="assets/style.css?v=1">
-<style>
-  .page-head{
-    padding: 44px 32px 0;
-    text-align: center;
-  }
-  .page-head .back-link{ color: var(--ink-soft); justify-content: center; display: inline-flex; margin-bottom: 18px; }
-  .page-head h1{
-    font-size: 24px; font-weight: 700; color: var(--navy); margin: 0 0 6px;
-  }
-  .page-head .sub{ font-size: 13.5px; color: var(--ink-soft); margin: 0; }
-</style>
+<link rel="stylesheet" href="assets/style-2027.css?v=4">
 </head>
 <body>
 <div class="wrap">
-
-  <div class="page-head">
-    <a class="back-link" href="index.html">← 표지로 돌아가기</a>
-    <h1>주보 목록</h1>
-    <p class="sub">대전성은교회 청소년부 · Archive</p>
-  </div>
-
-  <div class="section">
-    <div id="archive-container">
-      <div class="state-msg">불러오는 중…</div>
-    </div>
-  </div>
-
+  <header class="topbar">
+    <a href="index.html">‹ 표지</a>
+    <span class="brand">주보 목록</span>
+  </header>
+  <div class="year-tabs" id="tabs" role="group" aria-label="연도 선택"></div>
+  <div class="list" id="list"><div class="state">불러오는 중…</div></div>
+  <footer class="foot"><div class="church">대전성은교회 청소년부 · Archive</div></footer>
 </div>
-
+<script src="assets/app-2027.js?v=3"></script>
 <script>
-// publishAt(YYYY-MM-DD)이 오늘보다 미래면 목록/표지에서 숨긴다.
-// 주소에 ?preview=1 을 붙이면 숨김을 무시하고 볼 수 있다(미리보기용).
-function todayStr(){
-  var t = new Date();
-  return t.getFullYear() + '-' +
-    ('0' + (t.getMonth() + 1)).slice(-2) + '-' +
-    ('0' + t.getDate()).slice(-2);
-}
-function isPreviewMode(){
-  return new URLSearchParams(window.location.search).get('preview') === '1';
-}
-function isPublished(p){
-  if (!p || !p.publishAt) return true;
-  return todayStr() >= p.publishAt;
-}
-function visiblePosts(list){
-  if (isPreviewMode()) return list.slice();
-  return list.filter(isPublished);
-}
-
-fetch('data/posts.json?t=' + Date.now(), { cache: 'no-store' })
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    var posts = visiblePosts(data.posts || []).sort(function(a,b){
-      return b.id.localeCompare(a.id);
+YB.load('data/posts.json').then(function (posts) {
+  var list = document.getElementById('list'), tabs = document.getElementById('tabs');
+  if (!posts.length) { list.innerHTML = '<div class="state">등록된 주보가 아직 없습니다.</div>'; return; }
+  var years = []; posts.forEach(function (p) { var y = YB.parts(p).y; if (years.indexOf(y) < 0) years.push(y); });
+  var latestId = posts[0].id;
+  function show(year) {
+    var html = '', month = 0;
+    posts.filter(function (p) { return YB.parts(p).y === year; }).forEach(function (p) {
+      var m = YB.parts(p).m;
+      if (m !== month) { month = m; html += '<div class="month">' + m + '월</div>'; }
+      html += YB.rowHtml(p, 'posts/detail.html?id=' + p.id, p.id === latestId);
     });
-    var container = document.getElementById('archive-container');
-    if (!posts.length) {
-      container.innerHTML = '<div class="state-msg">등록된 주보가 아직 없습니다.</div>';
-      return;
-    }
-    var html = '<div class="archive-list">';
-    posts.forEach(function(p, i){
-      html += '<a class="archive-item' + (i === 0 ? ' is-latest' : '') + '" href="posts/detail.html?id=' + p.id + '">' +
-        '<div class="archive-left">' +
-          '<span class="archive-date">' + p.date + '</span>' +
-          '<span class="archive-week">' + (p.week || '') + '</span>' +
-        '</div>' +
-        (i === 0 ? '<span class="archive-badge">최신</span>' : '') +
-      '</a>';
-    });
-    html += '</div>';
-    container.innerHTML = html;
-  })
-  .catch(function(){
-    document.getElementById('archive-container').innerHTML =
-      '<div class="state-msg">주보 데이터를 불러오지 못했습니다.</div>';
-  });
+    list.innerHTML = html;
+    [].forEach.call(tabs.children, function (b) { b.setAttribute('aria-pressed', String(+b.dataset.y === year)); });
+  }
+  tabs.innerHTML = years.map(function (y) { return '<button type="button" data-y="' + y + '">' + y + '</button>'; }).join('');
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(+b.dataset.y); });
+  var want = +new URLSearchParams(location.search).get('y');
+  show(years.indexOf(want) > -1 ? want : years[0]);
+}).catch(function () {
+  document.getElementById('list').innerHTML = '<div class="state">주보 데이터를 불러오지 못했습니다.</div>';
+});
 </script>
 </body>
 </html>

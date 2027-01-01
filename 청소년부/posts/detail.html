@@ -2,204 +2,257 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>청소년부 주보</title>
+<meta name="theme-color" content="#1C2A1F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="대전성은교회 청소년부">
 <meta property="og:title" content="청소년부 주보">
-<meta property="og:description" content="대전성은교회 청소년부 · 주일마다 함께 쌓아가는 예배의 기록">
+<meta property="og:description" content="대전성은교회 청소년부 · 이번 주 예배 순서와 말씀 나눔">
 <meta property="og:url" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/">
-<meta property="og:image" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/assets/og-cover.jpg">
+<meta property="og:image" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/assets/og-cover-2027.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/assets/og-cover.jpg">
-<link rel="stylesheet" href="../assets/style.css?v=1">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/style-2027.css?v=4">
 </head>
 <body>
+<div class="progress" id="prog" aria-hidden="true"></div>
 <div class="wrap">
-  <div style="height:32px;"></div>
-  <div id="week-bar-container"></div>
-  <div id="content-container">
-    <div class="state-msg">불러오는 중…</div>
-  </div>
+  <header class="topbar">
+    <a href="../archive.html">‹ 목록</a>
+    <span class="tools">
+      <button type="button" class="icon-btn" id="fs" aria-label="글자 크게 보기">가<small>+</small></button>
+      <button type="button" class="icon-btn" id="share" aria-label="공유하기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      </button>
+    </span>
+  </header>
+  <div id="app"><div class="skeleton"></div></div>
 </div>
-
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/app-2027.js?v=3"></script>
 <script>
-function esc(s){
-  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-  });
+var esc = YB.esc;
+var SITE = 'https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/';
+
+function verseLine(v) {
+  var m = String(v).match(/^(\d+)\s+([\s\S]*)$/);
+  return '<p>' + (m ? '<sup>' + m[1] + '</sup>' + esc(m[2]) : esc(v)) + '</p>';
 }
 
-function renderOrder(order){
-  var html = '<div class="order-card"><div class="order-list">';
-  (order || []).forEach(function(item, idx){
-    var stepId = 'step-' + idx;
-    var hasVerse = item.verseText && item.verseText.length;
-    var hasSheet = !!item.sheetUrl;
-    if (hasVerse || hasSheet) {
-      html += '<div class="step step-verse-toggle" data-target="' + stepId + '">' +
-        '<span class="step-role">' + esc(item.role) + '</span>' +
-        '<span class="step-dots"></span>' +
-        '<span class="step-who">' + esc(item.who) + ' <span class="step-icon">' + (hasSheet ? '\u266a' : '\u25be') + '</span></span>' +
-      '</div>';
-      if (hasSheet) {
-        html += '<div class="verse-panel sheet-panel" id="' + stepId + '" hidden>' +
-          '<img class="sheet-image" src="' + esc(item.sheetUrl) + '" alt="' + esc(item.who) + ' \uc545\ubcf4">' +
-        '</div>';
-      } else {
-        html += '<div class="verse-panel" id="' + stepId + '" hidden>' +
-          (item.verseVersion ? '<div class="verse-version">' + esc(item.verseVersion) + '</div>' : '') +
-          item.verseText.map(function(v){ return '<p class="verse-line">' + esc(v) + '</p>'; }).join('') +
-        '</div>';
-      }
-    } else if (item.sermon) {
-      html += '<div class="step step-sermon">' +
-        '<div class="step-top">' +
-          '<span class="step-role">' + esc(item.role) + '</span>' +
-          '<span class="step-dots"></span>' +
-          '<span class="step-who">' + esc(item.who) + '</span>' +
-        '</div>' +
-        (item.series ? '<div class="step-series">' + esc(item.series) + '</div>' : '') +
-        (item.title ? '<div class="step-title">&quot;' + esc(item.title) + '&quot;</div>' : '') +
-      '</div>';
-    } else if (item.sheetUrl) {
-      html += '<a class="step step-link" href="' + esc(item.sheetUrl) + '" target="_blank" rel="noopener">' +
-        '<span class="step-role">' + esc(item.role) + '</span>' +
-        '<span class="step-dots"></span>' +
-        '<span class="step-who">' + esc(item.who) + ' <span class="step-icon">♪</span></span>' +
-      '</a>';
-    } else {
-      html += '<div class="step">' +
-        '<span class="step-role">' + esc(item.role) + '</span>' +
-        '<span class="step-dots"></span>' +
-        '<span class="step-who">' + esc(item.who) + '</span>' +
-      '</div>';
+// 예배 순서 — 3단계 흐름(예배로 나아감 → 말씀과 나눔 → 보냄과 축복), 설교는 그림 카드
+var GROUPS = [
+  { name: '예배로 나아감', en: 'Approach', roles: ['찬양', '경배와 찬양', '찬송', '봉헌', '대표기도', '기도', '신앙고백', '예배로 부름'] },
+  { name: '말씀과 나눔', en: 'The Word', roles: ['성경봉독', '설교', '말씀 나눔', '말씀나눔', '결단 찬양'] },
+  { name: '보냄과 축복', en: 'Sending', roles: ['광고', '축도', '파송', '주기도문', '폐회'] }
+];
+function groupOf(role) {
+  for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g].roles.indexOf(role) > -1) return g;
+  return -1;
+}
+function renderOrder(order, post) {
+  var html = '<div class="liturgy">', cur = null, n = 0, open = false;
+  (order || []).forEach(function (it, i) {
+    var g = groupOf(it.role);
+    if (g === -1) g = cur === null ? 0 : cur;
+    if (g !== cur) {
+      if (open) html += '</div></div>';
+      html += '<div class="lg-group"><div class="lg-h"><span class="lg-step">' + (g + 1) + '</span><b>' + GROUPS[g].name +
+        '</b><em>' + GROUPS[g].en + '</em></div><div class="lg-list">';
+      cur = g; open = true;
     }
-  });
-  html += '</div></div>';
-  return html;
-}
-
-function renderSharing(sharing){
-  var html = '<div class="notice-card">';
-  (sharing || []).forEach(function(item, i){
-    var colorClass = (i % 2 === 0) ? 'c-coral' : 'c-dawn';
-    html += '<div class="notice">' +
-      '<div class="flag ' + colorClass + '">' + esc(item.flag || '') + '</div>' +
-      '<div class="notice-body">' +
-        '<div class="title">' + esc(item.text) + '</div>' +
-      '</div>' +
-    '</div>';
-  });
-  html += '</div>';
-  return html;
-}
-
-function renderNotices(notices){
-  var html = '<div class="notice-card">';
-  (notices || []).forEach(function(n, i){
-    var colorClass = n.color ? (n.color === 'dawn' ? 'c-dawn' : 'c-coral')
-                             : ((i % 2 === 0) ? 'c-coral' : 'c-dawn');
-    html += '<div class="notice">' +
-      '<div class="flag ' + colorClass + '">' + esc(n.flag || '') + '</div>' +
-      '<div class="notice-body">' +
-        '<div class="title">' + esc(n.title) + '</div>' +
-        (n.desc || []).map(function(d){ return '<div class="desc">' + esc(d) + '</div>'; }).join('') +
-        (n.tag ? '<span class="tag">' + esc(n.tag) + '</span>' : '') +
-        (n.link ? '<a class="notice-link" href="' + esc(n.link.url) + '" target="_blank" rel="noopener">' + esc(n.link.label) + ' →</a>' : '') +
-      '</div>' +
-    '</div>';
-  });
-  html += '</div>';
-  return html;
-}
-
-function render(post){
-  document.title = post.date + ' 청소년부 주보';
-
-  document.getElementById('week-bar-container').innerHTML =
-    '<div class="week-bar">' +
-      '<a class="back-link" href="../archive.html">← 목록으로</a>' +
-      '<div class="week-date">' + esc(post.date) + ' <span class="week-sub">' + esc(post.week || '') + '</span></div>' +
-    '</div>';
-
-  var html = '';
-  html += '<div class="section">' +
-    '<div class="section-head"><span class="num">Ⅰ</span><h2>예배 순서 <span class="head-en">Order of Worship</span></h2><span class="rule"></span></div>' +
-    renderOrder(post.order) +
-  '</div>';
-
-  if (post.sharing && post.sharing.length) {
-    html += '<div class="section">' +
-      '<div class="section-head"><span class="num">Ⅱ</span><h2>말씀 나눔 <span class="head-en">Sharing the Word</span></h2><span class="rule"></span></div>' +
-      renderSharing(post.sharing) +
-    '</div>';
-  }
-
-  html += '<div class="section">' +
-    '<div class="section-head"><span class="num">Ⅲ</span><h2>공지사항 <span class="head-en">Announcements</span></h2><span class="rule"></span></div>' +
-    renderNotices(post.notices) +
-  '</div>';
-
-  document.getElementById('content-container').innerHTML = html;
-
-  document.querySelectorAll('.step-verse-toggle').forEach(function(el){
-    el.addEventListener('click', function(){
-      var target = document.getElementById(el.getAttribute('data-target'));
-      if (!target) return;
-      var isHidden = target.hasAttribute('hidden');
-      if (isHidden) { target.removeAttribute('hidden'); el.classList.add('is-open'); }
-      else { target.setAttribute('hidden', ''); el.classList.remove('is-open'); }
-    });
-  });
-}
-
-// publishAt(YYYY-MM-DD)이 오늘보다 미래면 목록/표지에서 숨긴다.
-// 주소에 ?preview=1 을 붙이면 숨김을 무시하고 볼 수 있다(미리보기용).
-function todayStr(){
-  var t = new Date();
-  return t.getFullYear() + '-' +
-    ('0' + (t.getMonth() + 1)).slice(-2) + '-' +
-    ('0' + t.getDate()).slice(-2);
-}
-function isPreviewMode(){
-  return new URLSearchParams(window.location.search).get('preview') === '1';
-}
-function isPublished(p){
-  if (!p || !p.publishAt) return true;
-  return todayStr() >= p.publishAt;
-}
-function visiblePosts(list){
-  if (isPreviewMode()) return list.slice();
-  return list.filter(isPublished);
-}
-
-var params = new URLSearchParams(window.location.search);
-var id = params.get('id');
-
-fetch('../data/posts.json?t=' + Date.now(), { cache: 'no-store' })
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    var posts = visiblePosts(data.posts || []);
-    var target = id
-      ? posts.filter(function(p){ return p.id === id; })[0]
-      : posts.slice().sort(function(a,b){ return b.id.localeCompare(a.id); })[0];
-
-    if (!target) {
-      document.getElementById('week-bar-container').innerHTML =
-        '<div class="week-bar"><a class="back-link" href="../archive.html">← 목록으로</a><div class="week-date">주보를 찾을 수 없습니다</div></div>';
-      document.getElementById('content-container').innerHTML =
-        '<div class="state-msg">해당 주보가 존재하지 않습니다.</div>';
+    var pid = 'panel-' + i, hasVerse = it.verseText && it.verseText.length, hasSheet = !!it.sheetUrl;
+    if (it.sermon) {
+      var st = post.image ? ' style="--img:url(\'' + esc(post.image) + '\')"' : '';
+      html += '<div class="lg-sermon' + (post.image ? ' has-img' : '') + '"' + st + '>' +
+        '<div class="k">' + esc(it.role) + ' · ' + esc(it.who) + '</div>' +
+        '<div class="t">' + esc(it.title || '') + '</div>' +
+        (YB.sermonOf(post).ref ? '<div class="r">' + esc(YB.sermonOf(post).ref) + '</div>' : '') + '</div>';
       return;
     }
-    render(target);
-  })
-  .catch(function(){
-    document.getElementById('content-container').innerHTML =
-      '<div class="state-msg">주보 데이터를 불러오지 못했습니다.</div>';
+    n++;
+    var act = hasSheet ? '악보' : (hasVerse ? '본문' : '');
+    html += '<div class="lg-item"><span class="lg-n">' + (n < 10 ? '0' + n : n) + '</span>' +
+      '<span class="lg-t"><b>' + esc(it.role) + '</b><em>' + esc(it.who) + '</em></span>' +
+      (act ? '<button class="lg-act" type="button" aria-expanded="false" aria-controls="' + pid + '">' + act + ' <span class="caret">▾</span></button>' : '') +
+      '</div>';
+    if (act) html += '<div class="panel" id="' + pid + '" hidden>' +
+      (hasSheet ? '<img loading="lazy" src="' + esc(it.sheetUrl) + '" alt="' + esc(it.who) + ' 악보">'
+                : (it.verseVersion ? '<div class="ver">' + esc(it.verseVersion) + '</div>' : '') + it.verseText.map(verseLine).join('')) +
+      '</div>';
   });
+  if (open) html += '</div></div>';
+  return html + '</div>';
+}
+
+function renderVideo(v) {
+  return '<div class="video-card"><video controls playsinline preload="none" poster="' + esc(v.poster) + '">' +
+    '<source src="' + esc(v.src) + '" type="video/mp4"></video>' +
+    '<div class="cap">' + esc(v.title || '인트로 영상') + '</div></div>';
+}
+
+function memoKey(id) { return 'yb-memo-' + id; }
+function readMemo(id) { try { return localStorage.getItem(memoKey(id)) || ''; } catch (e) { return ''; } }
+function writeMemo(id, v) { try { localStorage.setItem(memoKey(id), v); return true; } catch (e) { return false; } }
+
+function renderNotes(n, id) {
+  var html = '<div class="notes">';
+  (n.blanks || []).forEach(function (b, i) {
+    html += '<p class="blank-line">' + esc(b.before) +
+      '<button type="button" class="blank" data-i="' + i + '" aria-label="빈칸 정답 보기"><span>' + esc(b.answer) + '</span></button>' +
+      esc(b.after) + '</p>';
+  });
+  html += '<div class="reveal-row"><button type="button" class="link-btn" id="reveal-all">정답 모두 보기</button></div>';
+  if (n.memo) {
+    html += '<label class="memo-label" for="memo">' + esc(n.memo) + '</label>' +
+      '<textarea id="memo" rows="3" placeholder="여기에 적어 두세요. 이 휴대폰에만 저장돼요.">' + esc(readMemo(id)) + '</textarea>' +
+      '<div class="memo-state" id="memo-state"></div>';
+  }
+  return html + '</div>';
+}
+
+function renderSharing(list) {
+  return '<div class="qs">' + list.map(function (q, i) {
+    return '<div class="q"><span class="n">' + esc(q.flag || i + 1) + '</span><p>' + esc(q.text) + '</p></div>';
+  }).join('') + '</div>';
+}
+
+function renderSongs(list) {
+  return '<div class="songs">' + list.map(function (s) {
+    return '<a class="song" href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
+      '<span class="play" aria-hidden="true">▶</span><span class="t"><strong>' + esc(s.title) + '</strong><em>' + esc(s.label || '듣기') + '</em></span></a>';
+  }).join('') + '</div>';
+}
+
+function todayIndex(post) {
+  var d = YB.parts(post), base = new Date(d.y, d.m - 1, d.d), now = new Date();
+  var diff = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - base) / 86400000);
+  return diff >= 1 && diff <= 7 ? diff - 1 : -1;
+}
+
+function renderDaily(list, post) {
+  var t = todayIndex(post);
+  return '<div class="daily" id="daily-scroll">' + list.map(function (c, i) {
+    return '<article class="day' + (i === t ? ' is-today' : '') + '">' +
+      '<div class="day-h"><b>' + esc(c.day) + '</b>' + (i === t ? '<span class="badge">오늘</span>' : '') + '</div>' +
+      c.text.map(verseLine).join('') +
+      '<div class="day-ref">' + esc(c.ref) + ' · ' + esc(c.version || '새한글성경') + '</div></article>';
+  }).join('') + '</div><p class="hint">옆으로 넘겨 보세요 ›</p>';
+}
+
+var ACCT = /\d{2,}-\d{2,}-\d{2,}(-\d+)*/;
+function renderNotices(list) {
+  return '<div class="notices">' + list.map(function (n, i) {
+    return '<div class="notice"><span class="n">' + esc(n.flag || i + 1) + '</span><div>' +
+      '<div class="title">' + esc(n.title) + '</div>' +
+      (n.desc || []).map(function (d) {
+        var m = String(d).match(ACCT);
+        return '<div class="desc">' + esc(d) + (m ? '<button class="copy" type="button" data-copy="' + esc(m[0]) + '">복사</button>' : '') + '</div>';
+      }).join('') +
+      (n.tag ? '<span class="tag">' + esc(n.tag) + '</span>' : '') +
+      (n.link ? '<a class="link" href="' + esc(n.link.url) + '" target="_blank" rel="noopener">' + esc(n.link.label) + ' →</a>' : '') +
+    '</div></div>';
+  }).join('') + '</div>';
+}
+
+function section(id, title, en, body) {
+  return '<section class="section" id="' + id + '"><div class="sec-head"><h2>' + title + '</h2><span class="en">' + en + '</span></div>' + body + '</section>';
+}
+
+function toast(msg) {
+  var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on');
+  setTimeout(function () { t.classList.remove('on'); }, 1800);
+}
+
+function render(post, posts) {
+  var s = YB.sermonOf(post);
+  document.title = post.date + ' · ' + s.title + ' | 청소년부 주보';
+  var heroStyle = post.image ? ' style="--img:url(\'' + esc(post.image) + '\')"' : '';
+  var html = '<section class="sermon-hero' + (post.image ? ' has-img' : '') + '"' + heroStyle + '>' +
+    '<div class="kicker">' + esc(post.date) + ' · ' + esc(post.week || '주일예배') + '</div>' +
+    '<h1>' + esc(s.title) + '</h1>' +
+    '<div class="sub">' + (s.ref ? '<b>' + esc(s.ref) + '</b>' : '') + (s.who ? ' · ' + esc(s.who) : '') + '</div>' +
+    (s.series ? '<div class="series-chip">' + esc(s.series) + '</div>' : '') +
+  '</section>';
+
+  var nav = [['order', '예배 순서']];
+  if (post.notes) nav.push(['notes', '설교 노트']);
+  if (post.sharing && post.sharing.length) nav.push(['sharing', '말씀 나눔']);
+  if (post.daily && post.daily.length) nav.push(['daily', '하루 1구절']);
+  if (post.notices && post.notices.length) nav.push(['notices', '공지']);
+  html += '<nav class="chips" aria-label="이 주보 안에서 이동">' + nav.map(function (n) {
+    return '<a href="#' + n[0] + '">' + n[1] + '</a>';
+  }).join('') + '</nav>';
+
+  if (post.video) html += section('video', '인트로 영상', 'Intro', renderVideo(post.video));
+  html += section('order', '예배 순서', 'Order of Worship', renderOrder(post.order, post));
+  if (post.notes) html += section('notes', '설교 노트', 'Sermon Notes', renderNotes(post.notes, post.id));
+  if (post.sharing && post.sharing.length) html += section('sharing', '말씀 나눔', 'Sharing', renderSharing(post.sharing));
+  if (post.songs && post.songs.length) html += section('songs', '이번 주 찬양', 'Worship Songs', renderSongs(post.songs));
+  if (post.daily && post.daily.length) html += section('daily', '하루 1구절', 'Daily Word', renderDaily(post.daily, post));
+  if (post.notices && post.notices.length) html += section('notices', '공지사항', 'Notices', renderNotices(post.notices));
+
+  var i = posts.indexOf(post), newer = posts[i - 1];
+  html += '<nav class="pager">' +
+    (newer ? '<a class="next" href="?id=' + newer.id + '"><small>다음 주 ›</small><span>' + esc(YB.sermonOf(newer).title) + '</span></a>' : '') +
+  '</nav>';
+  document.getElementById('app').innerHTML = html;
+
+  document.querySelectorAll('button.lg-act').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = document.getElementById(b.getAttribute('aria-controls')), open = p.hasAttribute('hidden');
+      if (open) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
+      b.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.querySelectorAll('.blank').forEach(function (b) {
+    b.addEventListener('click', function () { b.classList.toggle('on'); });
+  });
+  var ra = document.getElementById('reveal-all');
+  if (ra) ra.addEventListener('click', function () {
+    var all = document.querySelectorAll('.blank'), anyOff = [].some.call(all, function (b) { return !b.classList.contains('on'); });
+    [].forEach.call(all, function (b) { b.classList.toggle('on', anyOff); });
+    ra.textContent = anyOff ? '정답 가리기' : '정답 모두 보기';
+  });
+  var memo = document.getElementById('memo'), timer;
+  if (memo) memo.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      document.getElementById('memo-state').textContent = writeMemo(post.id, memo.value) ? '저장됨' : '이 브라우저에서는 저장할 수 없어요';
+    }, 400);
+  });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(function () { toast('계좌번호를 복사했어요'); }, function () {});
+    });
+  });
+  var today = document.querySelector('.day.is-today');
+  if (today) today.parentNode.scrollLeft = today.offsetLeft - 16;
+
+  document.getElementById('share').onclick = function () {
+    var url = SITE + 's/' + post.id + '.html', title = post.date + ' 청소년부 주보 · ' + s.title;
+    if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('링크를 복사했어요. 카톡에 붙여 넣으세요'); });
+  };
+  if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+}
+
+YB.initFontSize(document.getElementById('fs'));
+window.addEventListener('scroll', function () {
+  var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  document.getElementById('prog').style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+}, { passive: true });
+var id = new URLSearchParams(location.search).get('id');
+YB.load('../data/posts.json').then(function (posts) {
+  var post = id ? posts.filter(function (p) { return p.id === id; })[0] : posts[0];
+  if (!post) { document.getElementById('app').innerHTML = '<div class="state">해당 주보를 찾을 수 없습니다.</div>'; return; }
+  render(post, posts);
+}).catch(function () {
+  document.getElementById('app').innerHTML = '<div class="state">주보 데이터를 불러오지 못했습니다.</div>';
+});
 </script>
 </body>
 </html>

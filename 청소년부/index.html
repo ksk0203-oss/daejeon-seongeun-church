@@ -2,585 +2,116 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>청소년부 주보 · 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>청소년부 주보 · 2027</title>
+<meta name="theme-color" content="#1C2A1F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="대전성은교회 청소년부">
-<meta property="og:title" content="청소년부 주보 · 2026">
-<meta property="og:description" content="대전성은교회 청소년부 · 주일마다 함께 쌓아가는 예배의 기록">
+<meta property="og:title" content="청소년부 주보 · 2027">
+<meta property="og:description" content="대전성은교회 청소년부 · 2027 「처음, 다시」">
 <meta property="og:url" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/">
-<meta property="og:image" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/assets/og-cover.jpg">
+<meta property="og:image" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/assets/og-cover-2027.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/assets/og-cover.jpg">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Nanum+Brush+Script&display=swap');
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Regular.woff2') format('woff2');
-  font-weight: 400;
-}
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Medium.woff2') format('woff2');
-  font-weight: 500;
-}
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-SemiBold.woff2') format('woff2');
-  font-weight: 600;
-}
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Bold.woff2') format('woff2');
-  font-weight: 700;
-}
-
-:root{
-  --navy: #123C48;
-  --navy-deep: #0A262E;
-  --dawn: #2FBFA8;
-  --dawn-soft: #7FDFCF;
-  --coral: #FF8A65;
-  --paper: #F7F4EE;
-  --paper-card: #FFFFFF;
-  --ink: #34363B;
-  --ink-soft: #6B6E76;
-  --line: #E4DFD4;
-}
-
-*{ box-sizing: border-box; }
-html,body{ margin:0; padding:0; }
-body{
-  background: var(--paper);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
-  word-break: keep-all;
-  line-height: 1.9;
-  -webkit-font-smoothing: antialiased;
-}
-
-.wrap{ max-width: 640px; margin: 0 auto; padding: 0 0 80px; }
-
-/* ---------- HERO ---------- */
-.hero{
-  position: relative;
-  color: #F4EEE2;
-  padding: 84px 32px 72px;
-  overflow: hidden;
-  isolation: isolate;
-  text-align: center;
-  background: linear-gradient(165deg, var(--navy-deep) 0%, var(--navy) 55%, #234A55 100%);
-}
-.hero.with-photo{ background-size: cover; background-position: center 22%; }
-.hero::before{
-  content:"";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(165deg, rgba(16,27,50,.88) 0%, rgba(27,42,74,.82) 50%, rgba(44,63,99,.74) 100%);
-  z-index: 0;
-}
-.hero-inner{ position: relative; z-index: 1; }
-.eyebrow{
-  display:flex; align-items:center; justify-content:center; gap: 10px;
-  font-size: 14px; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--dawn-soft); font-weight: 600; margin-bottom: 22px;
-}
-.eyebrow .dot{ width:6px; height:6px; border-radius:50%; background: var(--dawn-soft); }
-.hero h1{
-  font-family: 'Nanum Brush Script', cursive;
-  font-size: 64px; font-weight: 400; margin: 0 0 4px; letter-spacing: .01em;
-  line-height: 1.05;
-  text-shadow: 0 2px 10px rgba(0,0,0,.15);
-}
-.hero .year{
-  font-family: 'Nanum Brush Script', cursive;
-  font-style: normal;
-  font-size: 30px; color: var(--dawn-soft); font-weight: 400; margin: 0 0 0;
-}
-.hero .sub{
-  font-size: 15.5px; color: #C9D2E6; font-weight: 400; margin: 18px 0 0;
-}
-
-/* ---------- SECTION LABELS ---------- */
-.section{ padding: 46px 32px 0; }
-.section-head{
-  display: flex; align-items: center; gap: 14px;
-  margin-bottom: 24px;
-}
-.section-head .num{
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-size: 16px;
-  color: var(--dawn);
-  font-weight: 700;
-}
-.section-head h2{
-  font-size: 19px; font-weight: 700; margin: 0; color: var(--navy);
-  letter-spacing: -0.01em;
-}
-.section-head h2 .head-en{
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: .03em;
-  color: var(--dawn);
-  margin-left: 8px;
-}
-.section-head .rule{
-  flex: 1; height: 1px; background: var(--line);
-}
-
-/* ---------- ARCHIVE LIST ---------- */
-.archive-list{
-  display: flex; flex-direction: column; gap: 12px;
-}
-.archive-item{
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  background: var(--paper-card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px 20px;
-  text-decoration: none;
-  color: inherit;
-  box-shadow: 0 2px 10px rgba(27,42,74,.04);
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.archive-item:hover{
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(27,42,74,.09);
-}
-.archive-item.is-latest{
-  border-color: var(--dawn-soft);
-  background: linear-gradient(180deg, #FFFDFB 0%, #FFF6EE 100%);
-}
-.archive-left{ display:flex; align-items:baseline; gap: 12px; }
-.archive-date{
-  font-family: 'Noto Serif KR', serif;
-  font-weight: 700; font-size: 16.5px; color: var(--navy);
-  letter-spacing: .01em;
-}
-.archive-week{
-  font-size: 13px; color: var(--ink-soft);
-}
-.archive-badge{
-  font-size: 11px; font-weight: 700; letter-spacing: .06em;
-  color: var(--dawn); background: rgba(232,147,90,.12);
-  border-radius: 6px; padding: 3px 9px;
-  white-space: nowrap;
-}
-
-/* ---------- WEEK / DETAIL TOP BAR ---------- */
-.week-bar{
-  margin: 0 32px;
-  background: linear-gradient(165deg, var(--navy-deep) 0%, var(--navy) 55%, #234A55 100%);
-  border-radius: 18px;
-  padding: 22px 24px;
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  flex-wrap: wrap;
-}
-.back-link{
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 13px; font-weight: 500;
-  color: #C9D2E6;
-  text-decoration: none;
-  opacity: .85;
-  transition: opacity .15s ease;
-}
-.back-link:hover{ opacity: 1; text-decoration: underline; }
-.week-date{
-  font-family: 'Noto Serif KR', serif;
-  font-size: 16px; font-weight: 700; color: #FFFFFF;
-}
-.week-date .week-sub{
-  font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
-  font-size: 12.5px; font-weight: 500; color: var(--dawn-soft);
-  margin-left: 8px;
-}
-
-/* ---------- ORDER OF SERVICE (left-right, dotted middle) ---------- */
-.order-card{
-  background: var(--paper-card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 8px 26px 6px;
-  box-shadow: 0 2px 14px rgba(27,42,74,.05);
-}
-.order-list{ }
-.step{
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 16px 0;
-}
-.step:not(:last-child){
-  border-bottom: 1px solid var(--line);
-}
-.step-role{
-  flex: none;
-  font-family: 'Noto Serif KR', serif;
-  font-weight: 700;
-  font-size: 16.5px;
-  letter-spacing: .08em;
-  color: var(--navy);
-  white-space: nowrap;
-}
-.step-dots{
-  flex: 1;
-  height: 0;
-  border-bottom: 1.5px dotted var(--ink-soft);
-  opacity: .45;
-  transform: translateY(-5px);
-  margin: 0 2px;
-}
-.step-who{
-  flex: none;
-  font-family: 'Noto Serif KR', serif;
-  font-size: 14.5px;
-  color: var(--ink-soft);
-  letter-spacing: .03em;
-  white-space: nowrap;
-}
-
-.step-sermon{
-  flex-direction: column;
-  align-items: stretch;
-  margin: 6px 0;
-  padding: 18px 16px;
-  background: linear-gradient(155deg, #FFFBF8 0%, #FFF2E7 100%);
-  border: 1px solid var(--dawn-soft);
-  border-radius: 16px;
-  box-shadow: 0 6px 18px rgba(232,147,90,.14);
-}
-.step-sermon .step-top{
-  display: flex; align-items: baseline; gap: 12px;
-}
-.step-sermon .step-role{ color: var(--dawn); font-size: 17px; }
-.step-sermon .step-series{
-  font-family: 'Noto Serif KR', serif;
-  font-size: 12px;
-  color: var(--ink-soft);
-  margin-top: 10px;
-  text-align: center;
-}
-.step-sermon .step-title{
-  font-family: 'Noto Serif KR', serif;
-  font-style: italic;
-  font-weight: 600;
-  font-size: 15.5px;
-  color: var(--navy);
-  margin-top: 4px;
-  text-align: center;
-}
-
-/* ---------- ANNOUNCEMENTS ---------- */
-.notice-card{
-  background: var(--paper-card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 22px 22px 6px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 10px rgba(27,42,74,.04);
-}
-.notice{
-  display: flex; gap: 16px;
-  padding-bottom: 20px;
-}
-.notice:not(:last-child){
-  border-bottom: 1px dashed var(--line);
-  margin-bottom: 4px;
-}
-.notice .flag{
-  flex: none;
-  width: 44px; height: 44px;
-  border-radius: 12px;
-  display:flex; align-items:center; justify-content:center;
-  font-family: 'Noto Serif KR', serif;
-  font-size: 18px; font-weight: 700;
-  color: #fff;
-}
-.notice .flag.c-coral{ background: var(--coral); }
-.notice .flag.c-dawn{ background: var(--dawn); }
-.notice-body{ flex: 1; }
-.notice-body .title{
-  font-size: 15.5px; font-weight: 600; color: var(--navy); margin-bottom: 6px;
-}
-.notice-body .desc{
-  font-size: 14.5px; color: var(--ink-soft); line-height: 1.85;
-}
-.notice-body .desc + .desc{ margin-top: 2px; }
-.tag{
-  display:inline-block;
-  font-size: 12px; font-weight: 600; color: var(--dawn);
-  background: rgba(232,147,90,.12);
-  border-radius: 6px; padding: 2px 8px;
-  margin-top: 8px;
-}
-
-/* ---------- FOOTER / VISION ---------- */
-.footer{
-  padding: 50px 32px 0;
-  text-align: center;
-}
-.footer .verse{
-  font-size: 15px; color: var(--ink-soft); font-style: italic;
-  padding-bottom: 20px; border-bottom: 1px solid var(--line);
-  margin-bottom: 18px;
-}
-.footer .verse .verse-ref{
-  display: inline-block;
-  margin-top: 8px;
-  font-size: 12.5px;
-  font-style: normal;
-  color: var(--dawn);
-  letter-spacing: .03em;
-}
-.footer .church{
-  font-size: 13.5px; color: var(--ink-soft); letter-spacing: .04em;
-}
-.vision{
-  margin: 40px 32px 0;
-  background: var(--paper-card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 26px 24px;
-  text-align: center;
-  box-shadow: 0 2px 10px rgba(27,42,74,.04);
-}
-.vision-title{
-  font-size: 14.5px; font-weight: 700; color: var(--dawn);
-  letter-spacing: .08em;
-  margin-bottom: 14px;
-}
-.vision-list{
-  list-style: none; margin: 0; padding: 0;
-}
-.vision-list li{
-  font-size: 13.5px; font-weight: 500; color: var(--ink-soft);
-  padding: 8px 0;
-}
-.vision-list li:not(:last-child){
-  border-bottom: 1px dashed var(--line);
-}
-
-.state-msg{
-  text-align: center;
-  color: var(--ink-soft);
-  font-size: 14px;
-  padding: 40px 20px;
-}
-
-@media (max-width: 420px){
-  .hero{ padding: 64px 22px 56px; }
-  .hero h1{ font-size: 46px; }
-  .section{ padding: 38px 22px 0; }
-  .week-bar{ margin: 0 22px; padding: 18px 20px; }
-  .notice-card{ padding: 18px 18px 4px; }
-  .vision{ margin: 34px 22px 0; }
-}
-
-</style>
-<style>
-  #hero{ background-image: linear-gradient(165deg, rgba(16,27,50,.1) 0%, rgba(16,27,50,.1) 100%); }
-  .cta-row{
-    display: flex; gap: 12px; justify-content: center; margin-top: 26px; flex-wrap: wrap;
-  }
-  .btn{
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 13.5px; font-weight: 600;
-    padding: 11px 20px; border-radius: 999px;
-    text-decoration: none;
-    transition: transform .15s ease;
-  }
-  .btn:hover{ transform: translateY(-1px); }
-  .btn-primary{ background: var(--dawn); color: #fff; }
-  .btn-ghost{ background: rgba(247,244,238,.1); color: #F4EEE2; border: 1px solid rgba(247,244,238,.3); }
-.vision-panel{
-  margin: 40px 32px 0;
-  background: var(--paper-card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 32px 26px;
-  box-shadow: 0 2px 10px rgba(27,42,74,.04);
-}
-.vision-eyebrow{
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--dawn); font-weight: 700; margin-bottom: 10px;
-}
-.vision-eyebrow .dot{ width: 5px; height: 5px; border-radius: 50%; background: var(--dawn); }
-.vision-heading{
-  text-align: center; font-size: 17px; font-weight: 700; color: var(--navy);
-  margin: 0 0 26px;
-}
-.vision-grid{ display: flex; flex-direction: column; gap: 0; }
-.vision-card{
-  display: flex; align-items: flex-start; gap: 14px;
-  padding: 16px 4px;
-}
-.vision-card:not(:last-child){ border-bottom: 1px dashed var(--line); }
-.vision-num{
-  flex: none; width: 34px; height: 34px; border-radius: 9px;
-  background: linear-gradient(135deg, var(--navy), var(--navy-deep));
-  color: #fff; font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 13px;
-  display: flex; align-items: center; justify-content: center;
-}
-.vision-text{
-  margin: 0; padding-top: 6px;
-  font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.6;
-}
-
-  /* poster-style decoration */
-  .hero-lines{ position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .hero-lines span{
-    position: absolute; left: 0; right: 0; height: 1px;
-    background: rgba(255,255,255,.38);
-  }
-  .hero-lines span:nth-child(1){ top: 22%; }
-  .hero-lines span:nth-child(2){ top: 42%; }
-  .hero-lines span:nth-child(3){ top: 62%; }
-  .hero-lines span:nth-child(4){ top: 82%; }
-
-  .hero-word{
-    position: absolute; right: 10px; top: 0; bottom: 0; z-index: 1;
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    padding: 22px 0;
-    pointer-events: none;
-  }
-  .hero-word span{
-    font-family: -apple-system, Arial, sans-serif;
-    font-weight: 800;
-    font-size: 34px;
-    line-height: 1;
-    color: rgba(255,255,255,.16);
-    letter-spacing: -0.02em;
-  }
-  @media (max-width: 420px){
-    .hero-word span{ font-size: 24px; }
-    .hero-word{ right: 6px; padding: 16px 0; }
-  }
-</style>
+<meta name="twitter:image" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/assets/og-cover-2027.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/style-2027.css?v=4">
 </head>
 <body>
 <div class="wrap">
+  <header class="topbar">
+    <span class="brand">대전성은교회 청소년부</span>
+    <span class="tools"><button type="button" class="icon-btn" id="fs" aria-label="글자 크게 보기">가<small>+</small></button></span>
+  </header>
 
-  <div class="hero with-photo" id="hero">
-    <div class="hero-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="hero-word" aria-hidden="true">
-      <span>G</span><span>R</span><span>O</span><span>W</span>
-    </div>
-    <div class="hero-inner">
-      <div class="eyebrow"><span class="dot"></span>YOUTH MINISTRY BULLETIN</div>
-      <p class="year">2026</p>
-      <h1>청소년부 주보</h1>
-      <p class="sub">대전성은교회 청소년부 · 주일마다 함께 자라가는 믿음의 기록</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" id="latest-link" href="posts/detail.html">이번 주 주보 보기</a>
-        <a class="btn btn-ghost" href="archive.html">전체 목록 보기</a>
-      </div>
-    </div>
-  </div>
+  <section class="hero" aria-label="청소년부 주보 2027">
+    <div class="year" aria-hidden="true">2027</div>
+    <div class="kicker">YOUTH BULLETIN</div>
+    <h1>청소년부 주보</h1>
+    <p class="lead">주일마다 함께 자라가는 믿음의 기록</p>
+    <div class="series" id="series"><span>올해의 걸음</span><b>처음, 다시</b></div>
+  </section>
 
-  <div class="section">
-    <div class="section-head">
-      <span class="num">Ⅰ</span>
-      <h2>최근 주보 <span class="head-en">Recent Bulletins</span></h2>
-      <span class="rule"></span>
-    </div>
-    <div id="latest-preview">
-      <div class="state-msg">불러오는 중…</div>
-    </div>
-  </div>
+  <div class="install" id="install" hidden></div>
 
-  <div class="footer">
-    <p class="verse">"두세 사람이 내 이름으로 모인 곳에는 나도 그들 중에 있느니라"<br><span class="verse-ref">마태복음 18:20</span></p>
-  </div>
+  <article class="week-card" id="week-card">
+    <div class="skeleton"></div>
+  </article>
 
-  <div class="vision-panel">
-    <div class="vision-eyebrow"><span class="dot"></span>YOUTH VISION</div>
-    <h2 class="vision-heading">청소년부 비전 선언문</h2>
-    <div class="vision-grid">
-      <div class="vision-card">
-        <span class="vision-num">01</span>
-        <p class="vision-text">말씀 위에 굳게 서는 청소년부</p>
-      </div>
-      <div class="vision-card">
-        <span class="vision-num">02</span>
-        <p class="vision-text">서로 격려하며 함께 자라가는 청소년부</p>
-      </div>
-      <div class="vision-card">
-        <span class="vision-num">03</span>
-        <p class="vision-text">세상 속에 하나님 나라의 백성으로 살아가는 청소년부</p>
-      </div>
-    </div>
-  </div>
+  <nav class="tiles" aria-label="바로 가기">
+    <a class="tile" id="t-order" href="posts/detail.html#order">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span>예배 순서</span></a>
+    <a class="tile" id="t-share" href="posts/detail.html#sharing">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>말씀 나눔</span></a>
+    <a class="tile" id="t-notice" href="posts/detail.html#notices">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>공지사항</span></a>
+  </nav>
 
-  <div class="footer" style="padding-top:34px;">
-    <p class="church">대전성은교회 청소년부 · Daejeon Sungeun Church</p>
-  </div>
+  <section class="section">
+    <div class="sec-head"><h2>지난 주보</h2><span class="en">Recent</span><a class="more" href="archive.html">전체 보기 ›</a></div>
+    <div class="list" id="recent"><div class="state">불러오는 중…</div></div>
+  </section>
 
+  <section class="section">
+    <div class="sec-head"><h2>지난 호 보기</h2><span class="en">Back Issues</span></div>
+    <a class="issue" href="archive.html?y=2026">
+      <span class="issue-year">2026</span>
+      <span class="issue-t"><strong>2026년 청소년부 주보</strong><em id="issue-2026">지난 호 전체 보기</em></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2>청소년부 비전</h2><span class="en">Vision</span></div>
+    <div class="vision"><ol>
+      <li><span class="n">01</span>말씀 위에 굳게 서는 청소년부</li>
+      <li><span class="n">02</span>서로 격려하며 함께 자라가는 청소년부</li>
+      <li><span class="n">03</span>세상 속에 하나님 나라의 백성으로 살아가는 청소년부</li>
+    </ol></div>
+  </section>
+
+  <footer class="foot">
+    <q>두세 사람이 내 이름으로 모인 곳에는 나도 그들 중에 있느니라</q>
+    <span class="ref">마태복음 18:20</span>
+    <div class="church">대전성은교회 청소년부 · Daejeon Sungeun Church</div>
+  </footer>
 </div>
 
-<script src="assets/hero-bg.js"></script>
+<script src="assets/app-2027.js?v=3"></script>
 <script>
-(function(){
-  var hero = document.getElementById('hero');
-  if (window.HERO_BG_DATA_URI) {
-    hero.style.backgroundImage =
-      "url('" + window.HERO_BG_DATA_URI + "')," +
-      "linear-gradient(165deg, #0A262E 0%, #123C48 55%, #234A55 100%)";
-  }
-
-  // publishAt(YYYY-MM-DD)이 오늘보다 미래면 목록/표지에서 숨긴다.
-  // 주소에 ?preview=1 을 붙이면 숨김을 무시하고 볼 수 있다(미리보기용).
-  function todayStr(){
-    var t = new Date();
-    return t.getFullYear() + '-' +
-      ('0' + (t.getMonth() + 1)).slice(-2) + '-' +
-      ('0' + t.getDate()).slice(-2);
-  }
-  function isPreviewMode(){
-    return new URLSearchParams(window.location.search).get('preview') === '1';
-  }
-  function isPublished(p){
-    if (!p || !p.publishAt) return true;
-    return todayStr() >= p.publishAt;
-  }
-  function visiblePosts(list){
-    if (isPreviewMode()) return list.slice();
-    return list.filter(isPublished);
-  }
-
-  fetch('data/posts.json?t=' + Date.now(), { cache: 'no-store' })
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      var posts = visiblePosts(data.posts || []).sort(function(a,b){
-        return b.id.localeCompare(a.id);
-      });
-      var latest = posts[0];
-      var preview = document.getElementById('latest-preview');
-      if (!latest) {
-        preview.innerHTML = '<div class="state-msg">등록된 주보가 아직 없습니다.</div>';
-        return;
-      }
-      document.getElementById('latest-link').href = 'posts/detail.html?id=' + latest.id;
-      preview.innerHTML =
-        '<a class="archive-item is-latest" href="posts/detail.html?id=' + latest.id + '">' +
-          '<div class="archive-left">' +
-            '<span class="archive-date">' + latest.date + '</span>' +
-            '<span class="archive-week">' + (latest.week || '') + '</span>' +
-          '</div>' +
-          '<span class="archive-badge">최신</span>' +
-        '</a>';
-    })
-    .catch(function(){
-      document.getElementById('latest-preview').innerHTML =
-        '<div class="state-msg">주보 데이터를 불러오지 못했습니다.</div>';
-    });
-})();
+YB.initFontSize(document.getElementById('fs'));
+YB.initInstall(document.getElementById('install'));
+YB.load('data/posts.json').then(function (posts) {
+  var card = document.getElementById('week-card');
+  var latest = posts[0];
+  if (!latest) { card.innerHTML = '<div class="state">등록된 주보가 아직 없습니다.</div>'; return; }
+  var s = YB.sermonOf(latest), href = 'posts/detail.html?id=' + latest.id;
+  if (s.series) document.querySelector('#series b').textContent = s.series;
+  if (latest.image) card.classList.add('has-img');
+  card.innerHTML = (latest.image ? '<img class="art" alt="" src="' + latest.image.replace('../', '') + '">' : '') + '<div class="inner">' +
+    '<div class="meta"><span class="date">' + YB.esc(latest.date) + ' · ' + YB.esc(latest.week || '주일예배') + '</span><span class="pill">이번 주 말씀</span></div>' +
+    '<h2 class="title">' + YB.esc(s.title) + '</h2>' +
+    (s.ref ? '<div class="ref">' + YB.esc(s.ref) + '</div>' : '') +
+    '<div class="btn-row"><a class="btn btn-primary" href="' + href + '">이번 주 주보 보기</a>' +
+    '<a class="btn btn-ghost" href="archive.html">전체 목록</a></div></div>';
+  ['t-order', 't-share', 't-notice'].forEach(function (id) {
+    var a = document.getElementById(id); a.href = href + a.getAttribute('href').replace('posts/detail.html', '');
+  });
+  var n26 = posts.filter(function (p) { return YB.parts(p).y === 2026; });
+  if (n26.length) document.getElementById('issue-2026').textContent =
+    n26.length + '개 · ' + YB.sermonOf(n26[n26.length - 1]).title + ' ~ ' + YB.sermonOf(n26[0]).title;
+  var rec = posts.slice(1, 5);
+  document.getElementById('recent').innerHTML = rec.length
+    ? rec.map(function (p) { return YB.rowHtml(p, 'posts/detail.html?id=' + p.id, false); }).join('')
+    : '<div class="state">지난 주보가 아직 없습니다.</div>';
+}).catch(function () {
+  document.getElementById('week-card').innerHTML = '<div class="state">주보 데이터를 불러오지 못했습니다.</div>';
+});
 </script>
 </body>
 </html>

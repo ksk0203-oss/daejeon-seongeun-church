@@ -29,3 +29,10 @@
 ## Word(.docx) 작업 공통 규칙
 - docx를 만들거나 고칠 때는 항상 기본 단락 서식(`styles.xml`의 `pPrDefault`)에 `<w:autoSpaceDE w:val="0"/><w:autoSpaceDN w:val="0"/>`를 넣는다. 없으면 Word가 한글·숫자 사이를 자동으로 띄워 "9절"이 "9 절"처럼 벌어진다.
 - 파일 저장 직후 `word/styles.xml`에 `autoSpaceDN` 값이 0인지 확인한다.
+
+## 청소년부 주보 2027 (청소년부/data/posts.json 추가 필드)
+- 자동 생성 스크립트: `E:\GoogleDrive\클로드 코드\설교 준비\_build\youth_bulletin.py <주보데이터.json>` (posts.json 갱신 + `thumbs/` 썸네일 + `s/` 공유 페이지 + `media/` 그림·영상 복사)
+- 찬송가 악보 원본은 이제 `E:\GoogleDrive\교회별 자료\교회 자료\새찬송가 악보` (Dropbox에서 이전)
+- 선택 필드: `image`(설교 그림), `video`{src,poster,title}(인트로 영상), `songs`[{title,url,label}], `notes`{blanks:[{before,answer,after}], memo}, `daily`[{day,ref,version,text[]}](하루 1구절), 설교 항목의 `series`
+- 예배 순서는 역할 이름으로 3단계(예배로 나아감 / 말씀과 나눔 / 보냄과 축복)로 자동 묶인다. 새 역할 이름은 `posts/detail.html`의 `GROUPS`에 추가.
+- 화면 스타일은 `assets/style-2027.css`, 공통 함수는 `assets/app-2027.js`. 바꾸면 세 페이지의 `?v=` 숫자를 함께 올린다.
