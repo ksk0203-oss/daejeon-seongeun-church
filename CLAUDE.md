@@ -25,3 +25,10 @@
 - 광고에 이미지를 넣을 때: `notices[].image` = `{ "src": "../movies/파일.jpg", "full": "../movies/원본.jpg", "alt": "..." }` (`full`은 누르면 크게 볼 때 쓰는 원본, 선택)
 - 화면 스타일(`assets/style.css`)을 바꾸면 `index.html`, `archive.html`, `posts/detail.html`의 `style.css?v=` 숫자를 함께 올린다.
 - 이 환경에서는 Dropbox 파일을 찾을 수는 있어도, 내려받는 서버(`dropboxusercontent.com`)가 막혀 있을 수 있다. 막혀 있으면 우회하지 말고, 사용자가 채팅에 첨부한 파일을 쓰거나 허용 도메인 추가를 요청한다.
+
+## 청소년부 주보 2027 (청소년부/data/posts.json 추가 필드)
+- 자동 생성 스크립트: `E:\GoogleDrive\클로드 코드\설교 준비\_build\youth_bulletin.py <주보데이터.json>` (posts.json 갱신 + `thumbs/` 썸네일 + `s/` 공유 페이지 + `media/` 그림·영상 복사)
+- 찬송가 악보 원본은 이제 `E:\GoogleDrive\교회별 자료\교회 자료\새찬송가 악보` (Dropbox에서 이전)
+- 선택 필드: `image`(설교 그림), `video`{src,poster,title}(인트로 영상), `songs`[{title,url,label}], `notes`{blanks:[{before,answer,after}], memo}, `daily`[{day,ref,version,text[]}](하루 1구절), 설교 항목의 `series`
+- 예배 순서는 역할 이름으로 3단계(예배로 나아감 / 말씀과 나눔 / 보냄과 축복)로 자동 묶인다. 새 역할 이름은 `posts/detail.html`의 `GROUPS`에 추가.
+- 화면 스타일은 `assets/style-2027.css`, 공통 함수는 `assets/app-2027.js`. 바꾸면 세 페이지의 `?v=` 숫자를 함께 올린다.
