@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="대전성은교회 청소년부">
 <meta property="og:title" content="청소년부 주보 · 2027">
-<meta property="og:description" content="대전성은교회 청소년부 · 2027 「처음, 다시」">
+<meta property="og:description" content="대전성은교회 청소년부 · 2027">
 <meta property="og:url" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/">
 <meta property="og:image" content="https://ksk0203-oss.github.io/daejeon-seongeun-church/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B6%80/assets/og-cover-2027.jpg">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,6 @@
     <div class="kicker">YOUTH BULLETIN</div>
     <h1>청소년부 주보</h1>
     <p class="lead">주일마다 함께 자라가는 믿음의 기록</p>
-    <div class="series" id="series"><span>올해의 걸음</span><b>처음, 다시</b></div>
   </section>
 
   <div class="install" id="install" hidden></div>
@@ -100,7 +99,6 @@ YB.load('data/posts.json').then(function (posts) {
   var latest = posts[0];
   if (!latest) { card.innerHTML = '<div class="state">등록된 주보가 아직 없습니다.</div>'; return; }
   var s = YB.sermonOf(latest), href = 'posts/detail.html?id=' + latest.id;
-  if (s.series) document.querySelector('#series b').textContent = s.series;
   if (latest.image) card.classList.add('has-img');
   card.innerHTML = (latest.image ? '<img class="art" alt="" src="' + latest.image.replace('../', '') + '">' : '') + '<div class="inner">' +
     '<div class="meta"><span class="date">' + YB.esc(latest.date) + ' · ' + YB.esc(latest.week || '주일예배') + '</span><span class="pill">이번 주 말씀</span></div>' +
