@@ -1,9 +1,10 @@
 /* 청소년부 주보 2027 — 「처음, 다시」 */
-/* PPT와 같은 글씨체 — 제목 KIMM(한국기계연구원체), 본문 에이투지체(A2Z). 주보에 쓰는 글자만 남긴 웹 글꼴 */
+/* PPT와 같은 글씨체 — 큰 제목 KIMM(한국기계연구원체), 나머지 에이투지체(A2Z, 한 단계 가늘게). 주보에 쓰는 글자만 남긴 웹 글꼴 */
 @font-face{font-family:'KIMM';font-weight:700 900;font-display:swap;src:url('fonts/kimm-bold.woff') format('woff');}
-@font-face{font-family:'A2Z';font-weight:100 499;font-display:swap;src:url('fonts/a2z-regular.woff') format('woff');}
-@font-face{font-family:'A2Z';font-weight:500 699;font-display:swap;src:url('fonts/a2z-semibold.woff') format('woff');}
-@font-face{font-family:'A2Z';font-weight:700 900;font-display:swap;src:url('fonts/a2z-extrabold.woff') format('woff');}
+@font-face{font-family:'A2Z';font-weight:100 349;font-display:swap;src:url('fonts/a2z-light.woff') format('woff');}
+@font-face{font-family:'A2Z';font-weight:350 549;font-display:swap;src:url('fonts/a2z-regular.woff') format('woff');}
+@font-face{font-family:'A2Z';font-weight:550 749;font-display:swap;src:url('fonts/a2z-medium.woff') format('woff');}
+@font-face{font-family:'A2Z';font-weight:750 900;font-display:swap;src:url('fonts/a2z-semibold.woff') format('woff');}
 
 :root{
   --bg:#F5F2EA; --card:#FFFFFF; --card-2:#FBF9F4;
