@@ -12,7 +12,7 @@
   // publishAt(YYYY-MM-DD)이 오늘보다 미래면 숨긴다. ?preview=1 이면 모두 보인다.
   function visible(list) {
     var prev = new URLSearchParams(w.location.search).get('preview') === '1';
-    return (list || []).filter(function (p) { return prev || !p.publishAt || todayStr() >= p.publishAt; })
+    return (list || []).filter(function (p) { return prev || (!p.hidden && (!p.publishAt || todayStr() >= p.publishAt)); })
       .sort(function (a, b) { return b.id.localeCompare(a.id); });
   }
   function sermonOf(p) {
