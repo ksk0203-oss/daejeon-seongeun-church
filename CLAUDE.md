@@ -26,6 +26,10 @@
 - 화면 스타일(`assets/style.css`)을 바꾸면 `index.html`, `archive.html`, `posts/detail.html`의 `style.css?v=` 숫자를 함께 올린다.
 - 이 환경에서는 Dropbox 파일을 찾을 수는 있어도, 내려받는 서버(`dropboxusercontent.com`)가 막혀 있을 수 있다. 막혀 있으면 우회하지 말고, 사용자가 채팅에 첨부한 파일을 쓰거나 허용 도메인 추가를 요청한다.
 
+## Word(.docx) 작업 공통 규칙
+- docx를 만들거나 고칠 때는 항상 기본 단락 서식(`styles.xml`의 `pPrDefault`)에 `<w:autoSpaceDE w:val="0"/><w:autoSpaceDN w:val="0"/>`를 넣는다. 없으면 Word가 한글·숫자 사이를 자동으로 띄워 "9절"이 "9 절"처럼 벌어진다.
+- 파일 저장 직후 `word/styles.xml`에 `autoSpaceDN` 값이 0인지 확인한다.
+
 ## 청소년부 주보 2027 (청소년부/data/posts.json 추가 필드)
 - 자동 생성 스크립트: `E:\GoogleDrive\클로드 코드\설교 준비\_build\youth_bulletin.py <주보데이터.json>` (posts.json 갱신 + `thumbs/` 썸네일 + `s/` 공유 페이지 + `media/` 그림·영상 복사)
 - 찬송가 악보 원본은 이제 `E:\GoogleDrive\교회별 자료\교회 자료\새찬송가 악보` (Dropbox에서 이전)
